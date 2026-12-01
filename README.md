@@ -60,6 +60,25 @@ the pattern file and current pattern, the voice bank, and each sound's name and 
   one byte short; the firmware fills them to 16 KB.
 - The `0xA002` address is from LM-1 ROM v3.1 (`LM131ALL.BIN`), the ROM the Luma-1 runs.
 
+## Installing
+
+Download the zip for your system from [Releases](../../releases).
+
+- **macOS**: copy `VST3/Luma-1 State.vst3` to `~/Library/Audio/Plug-Ins/VST3/` and `AU/Luma-1 State.component`
+  to `~/Library/Audio/Plug-Ins/Components/`. The builds aren't signed yet, so macOS blocks them until you
+  clear the download flag:
+
+  ```bash
+  xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/"Luma-1 State.vst3" ~/Library/Audio/Plug-Ins/Components/"Luma-1 State.component"
+  ```
+
+- **Windows**: copy `VST3\Luma-1 State.vst3` to `C:\Program Files\Common Files\VST3\`. Windows may warn
+  that the file isn't signed.
+
+Then rescan plugins in the DAW. The standalone app is in `Standalone`.
+
+Pushing a tag such as `v1.0` builds both systems in GitHub Actions and publishes the release.
+
 ## Building
 
 Needs CMake 3.22+, a C++17 compiler (Xcode on macOS, Visual Studio 2022 on Windows) and JUCE 8 in

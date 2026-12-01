@@ -27,11 +27,40 @@ jobs:
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
 
+      - name: Package (macOS)
+        if: runner.os == 'macOS'
+        working-directory: build/LumaState_artefacts/Release
+        run: zip -qry "$GITHUB_WORKSPACE/Luma-1-State-macOS.zip" VST3 AU Standalone
+
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        working-directory: build/LumaState_artefacts/Release
+        shell: pwsh
+        run: Compress-Archive -Path VST3, Standalone -DestinationPath "$env:GITHUB_WORKSPACE/Luma-1-State-Windows.zip"
+
       - name: Upload plugins
         uses: actions/upload-artifact@v4
         with:
           name: Luma-1-State-${{ runner.os }}
-          path: |
-            build/LumaState_artefacts/Release/VST3
-            build/LumaState_artefacts/Release/AU
-            build/LumaState_artefacts/Release/Standalone
+          path: Luma-1-State-${{ runner.os }}.zip
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          for f in *.zip; do mv "$f" "${f%.zip}-$GITHUB_REF_NAME.zip"; done
+          gh release create "$GITHUB_REF_NAME" *.zip --repo "$GITHUB_REPOSITORY" \
+            --title "Luma-1 State $GITHUB_REF_NAME" --generate-notes
