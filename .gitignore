@@ -1,0 +1,4 @@
+build/
+deps/JUCE/
+tools/pluginval_dl/
+.DS_Store
