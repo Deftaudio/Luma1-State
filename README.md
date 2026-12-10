@@ -4,6 +4,8 @@ A VST3 / AU plugin that keeps the Luma-1's state inside a DAW project. **Save fr
 Luma-1's sounds, pattern memory and current pattern into the project; **Restore to Luma-1** sends them
 back. It makes no sound and passes no audio or MIDI.
 
+<img src="docs/screenshot.png" alt="The Luma-1 State window after Save: the MIDI port, Save and Restore, what Restore sends, and the saved firmware, pattern file, current pattern and the 10 sounds" width="560">
+
 ## What it saves
 
 - **The 10 sounds the Luma-1 plays now** (its STAGING bank, bank `0xFF`) with their names, and the voice
